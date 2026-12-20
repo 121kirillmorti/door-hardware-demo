@@ -99,7 +99,21 @@ nav a:hover{opacity:1}
 .hero-copy h1 em{font-style:normal;color:var(--brass)}
 @media (max-width:760px){.hero-copy{top:78px;left:var(--pad);right:var(--pad);transform:none;max-width:none}.hero-copy h1{font-size:34px;margin-bottom:0}.hero-copy .lead,.hero-copy .kicker{display:none}}
 .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);z-index:3}
-@media (max-width:760px){.scrollcue{white-space:nowrap;font-size:10px;bottom:14px}.hw{width:62%;left:3%}.pull-hint{left:50%;top:60%}}
+@media (max-width:760px){.scrollcue{white-space:nowrap;font-size:10px;bottom:14px}.hw{width:62%;left:3%}.pull-hint{left:50%;top:60%}
+  .doorway{top:64%;width:56vw;height:57vh}.hero-copy{top:84px}.hero-copy h1{font-size:clamp(36px,11vw,46px);line-height:.95}}
+@media (max-width:560px){
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .grid::-webkit-scrollbar{display:none}
+  .card{flex:0 0 78%;scroll-snap-align:center;min-height:0;padding:22px}
+  .cat-head{margin-bottom:28px}
+  .swipe-hint{display:flex!important}
+  main #catalog,main #finish,main #why,main #delivery,main #order{padding-top:96px;padding-bottom:90px}
+  main .stat{padding:26px 14px 10px 0}main .stat b{font-size:42px}
+  main .route .steps{grid-template-columns:1fr;gap:20px}main .route .step{display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:start}main .route .step .dot{grid-row:span 2;margin-bottom:0;width:56px;height:56px}
+  main .send{width:100%;justify-content:center}main .route{margin-top:40px}
+}
+.swipe-hint{display:none;gap:8px;align-items:center;font-size:13px;color:#8a6a3a;margin:-12px 0 16px}
+.swipe-hint i{font-style:normal;display:inline-block}
 .flash{position:fixed;inset:0;background:#f2e9da;opacity:0;pointer-events:none;z-index:40}
 /* окошко-подсказка */
 .toast{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;gap:14px;align-items:center;max-width:320px;padding:14px 18px 14px 14px;background:#1f1c19;border:1px solid rgba(201,164,106,.45);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);color:var(--ink);font-size:14px;line-height:1.4;visibility:hidden}
@@ -243,6 +257,7 @@ footer a{color:var(--mute)}
       <div><div class="kicker">Каталог</div><h2>Всё, что нужно<br>двери</h2></div>
       <p class="lead">Шесть групп товаров. В каждой — модели под разный стиль и бюджет, все в наличии на складе.</p>
     </div>
+    <div class="swipe-hint">листайте <i>→</i></div>
     <div class="grid">
       <article class="card"><span class="from">от 1 900 ₽</span><figure class="ph"><img src="assets/cat_handles.webp" alt="Хромированная ручка на квадратной розетке" width="720" height="540" loading="lazy"></figure><div><h3>Ручки</h3><p>Нажимные, на розетке и на планке. Матовые, глянцевые, с текстурой.</p></div></article>
       <article class="card"><span class="from">от 1 400 ₽</span><figure class="ph"><img src="assets/cat_locks.webp" alt="Врезной замок" width="720" height="540" loading="lazy"></figure><div><h3>Замки</h3><p>Магнитные, механические и сантехнические. Тихий ход, без люфта.</p></div></article>
@@ -296,7 +311,7 @@ footer a{color:var(--mute)}
 <section id="delivery">
   <div class="wrap">
     <div class="kicker">Доставка и монтаж</div>
-    <h2>От заявки до щелчка —<br>четыре шага</h2>
+    <h2>От заявки до щелчка&nbsp;—<br>четыре шага</h2>
     <div class="route">
       <svg class="path" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><line x1="35" y1="2" x2="965" y2="2" stroke="rgba(236,230,220,.15)" stroke-width="2"/><line id="routeLine" x1="35" y1="2" x2="965" y2="2" stroke="#c9a46a" stroke-width="2" stroke-dasharray="930" stroke-dashoffset="930"/></svg>
       <div class="steps">
@@ -404,6 +419,19 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     w.addEventListener('mouseenter', on); w.addEventListener('mouseleave', off);
     w.addEventListener('touchstart', () => { on(); setTimeout(off, 900); }, { passive: true });
   });
+  // на телефоне наведения нет — буквы растягиваются сами, волной по словам
+  if (matchMedia('(hover: none)').matches) {
+    const wave = i => {
+      if (state === 'closed' && scrollY < 60) {
+        const st = [...words[i].querySelectorAll('.ch.s')];
+        stretchTo(st, 1, 0.6, 'expo.out');
+        gsap.delayedCall(1.1, () => stretchTo(st, 0, 0.8, 'expo.out'));
+      }
+      gsap.delayedCall(i === words.length - 1 ? 2.6 : 1.3, () => wave((i + 1) % words.length));
+    };
+    gsap.delayedCall(1.8, () => wave(0));
+  }
+  gsap.to('.swipe-hint i', { x: 6, duration: 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   // заголовки секций раскрываются по ширине при появлении
   gsap.utils.toArray('section:not(#hero) h2').forEach(h => {
     gsap.fromTo(h, { '--wd': 25, letterSpacing: '-0.05em', opacity: 0 },

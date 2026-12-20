@@ -7,7 +7,7 @@
 <meta name="description" content="Дверные ручки, замки и петли. Подбор покрытия, доставка и монтаж.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght,XTRA,YTLC@8..144,25..151,300..900,323..603,416..570&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#121110; --bg2:#1a1816; --ink:#ece6dc; --mute:#a39a8c; --line:rgba(236,230,220,.12);
@@ -22,6 +22,10 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{padding:0 var(--pad);max-width:1400px;margin:0 auto}
 @property --wd{syntax:'<number>';inherits:true;initial-value:100}
+@property --xt{syntax:'<number>';inherits:true;initial-value:468}
+@property --lc{syntax:'<number>';inherits:true;initial-value:514}
+@property --sy{syntax:'<number>';inherits:true;initial-value:1}
+@property --wg{syntax:'<number>';inherits:true;initial-value:650}
 h2,.hero-copy h1,.stat b,.card h3,.step h3,.finish-name,.logo{font-family:var(--display);font-variation-settings:'wdth' var(--wd)}
 h2{font-weight:640;font-size:clamp(32px,4.8vw,68px);line-height:1;letter-spacing:-.02em}
 html{scroll-behavior:auto}
@@ -83,6 +87,9 @@ nav a:hover{opacity:1}
 .hero-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);max-width:min(38vw,560px);z-index:3}
 .hero-copy h1{font-weight:650;font-size:clamp(40px,5.4vw,92px);line-height:.93;letter-spacing:-.025em;margin-bottom:26px}
 .hero-copy h1 .w{display:block;width:max-content;cursor:default}
+.hero-copy h1,.hero-copy h1 .w,.hero-copy h1 em,.hero-copy h1 .ch{font-variation-settings:'wdth' var(--wd),'wght' var(--wg),'XTRA' var(--xt),'YTLC' var(--lc)}
+.hero-copy h1 .ch{display:inline-block}
+.hero-copy h1 .ch.x{transform:scaleY(var(--sy));transform-origin:50% 79%}
 .hero-copy h1 em{font-style:normal;color:var(--brass)}
 @media (max-width:760px){.hero-copy{top:78px;left:var(--pad);right:var(--pad);transform:none;max-width:none}.hero-copy h1{font-size:34px;margin-bottom:0}.hero-copy .lead,.hero-copy .kicker{display:none}}
 .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);z-index:3}
@@ -211,7 +218,7 @@ footer a{color:var(--mute)}
     </div>
     <div class="hero-copy">
       <div class="kicker">Фурнитура для дверей</div>
-      <h1><span class="w">Ручка,</span><span class="w">которую</span><span class="w"><em>хочется</em></span><span class="w">потянуть</span></h1>
+      <h1 aria-label="Ручка, которую хочется потянуть"><span class="w">Ручка,</span><span class="w">которую</span><span class="w"><em>хочется</em></span><span class="w">потянуть</span></h1>
       <p class="lead">Ручки, замки и петли для межкомнатных и входных дверей. Подберём покрытие под интерьер, привезём и установим.</p>
     </div>
     <div class="scrollcue">потяните ручку или листайте</div>
@@ -351,6 +358,13 @@ const $ = s => document.querySelector(s);
 const lever = $('.lever'), handle = $('.handle'), door = $('.door'), world = $('.world');
 const doorway = $('.doorway'), flash = $('.flash'), toast = $('.toast'), hint = $('.pull-hint');
 const words = gsap.utils.toArray('.hero-copy h1 .w');
+// буквы по отдельности: строчные без выносных элементов сплющиваются, заглавные остаются высокими
+words.forEach(w => {
+  const t = w.querySelector('em') || w;
+  t.innerHTML = [...t.textContent].map(c => `<span class="ch${c !== c.toUpperCase() && c !== 'б' ? ' x' : ''}" aria-hidden="true">${c}</span>`).join('');
+});
+const SQUASH = { '--wd': 151, '--xt': 603, '--lc': 416, '--sy': 0.52, '--wg': 760, letterSpacing: '-0.015em' };
+const NORMAL = { '--wd': 100, '--xt': 468, '--lc': 514, '--sy': 1, '--wg': 650, letterSpacing: '-0.025em' };
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state = 'closed';            // closed | drag | opening | open
 let drag = null;
@@ -452,8 +466,8 @@ function openDoor() {
     .to(door, { rotateY: 100, duration: 1.5, ease: 'power2.inOut' }, 0.3)
     .to(lever, { rotate: 0, duration: 0.5, ease: 'back.out(2)' }, 0.9)
     .to('.floorlight', { opacity: 1, duration: 0.8 }, 0.5)
-    .to(words, { '--wd': 151, letterSpacing: '0.03em', duration: 1, ease: 'expo.inOut', stagger: 0.06 }, 0.3)
-    .to('.hero-copy', { opacity: 0, duration: 0.5 }, 1.25)
+    .to(words, { ...SQUASH, duration: 1.1, ease: 'expo.inOut', stagger: 0.07 }, 0.25)
+    .to('.hero-copy', { opacity: 0, duration: 0.5 }, 1.5)
     .to(world, { scale: 7, duration: 1.2, ease: 'power3.in' }, 1.35)
     .to(flash, { opacity: 1, duration: 0.3, ease: 'power1.in' }, 2.25);
 }
@@ -468,7 +482,7 @@ function resetHero() {
   state = 'closed';
   gsap.set(world, { scale: 1 }); gsap.set(door, { rotateY: 0 }); gsap.set(lever, { rotate: 0 });
   gsap.set('.floorlight', { opacity: 0 });
-  gsap.set(words, { '--wd': 100, letterSpacing: '-0.025em', opacity: 1 });
+  gsap.set(words, { ...NORMAL, opacity: 1 });
   gsap.fromTo('.hero-copy', { opacity: 0 }, { opacity: 1, duration: 0.6 });
   gsap.to('.pull-hint, .scrollcue', { opacity: 1, duration: 0.6 });
 }

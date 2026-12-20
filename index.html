@@ -89,7 +89,13 @@ nav a:hover{opacity:1}
 .hero-copy h1 .w{display:block;width:max-content;cursor:default}
 .hero-copy h1,.hero-copy h1 .w,.hero-copy h1 em,.hero-copy h1 .ch{font-variation-settings:'wdth' var(--wd),'wght' var(--wg),'XTRA' var(--xt),'YTLC' var(--lc)}
 .hero-copy h1 .ch{display:inline-block}
-.hero-copy h1 .ch.x{transform:scaleY(var(--sy));transform-origin:50% 79%}
+.hero-copy h1 .ch.s{position:relative}
+.ch.s .gh{visibility:hidden}
+.ch.s .g{position:absolute;left:0;top:0;will-change:transform}
+.ch.s .gl{clip-path:inset(0 50% 0 0)}
+.ch.s .gr{clip-path:inset(0 0 0 50%)}
+.ch.s .gm{clip-path:inset(0 49% 0 49%);transform-origin:49% 50%}
+
 .hero-copy h1 em{font-style:normal;color:var(--brass)}
 @media (max-width:760px){.hero-copy{top:78px;left:var(--pad);right:var(--pad);transform:none;max-width:none}.hero-copy h1{font-size:34px;margin-bottom:0}.hero-copy .lead,.hero-copy .kicker{display:none}}
 .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);z-index:3}
@@ -359,11 +365,26 @@ const lever = $('.lever'), handle = $('.handle'), door = $('.door'), world = $('
 const doorway = $('.doorway'), flash = $('.flash'), toast = $('.toast'), hint = $('.pull-hint');
 const words = gsap.utils.toArray('.hero-copy h1 .w');
 // буквы по отдельности: строчные без выносных элементов сплющиваются, заглавные остаются высокими
-words.forEach(w => {
+// в каждом слове две буквы, которые растягиваются при наведении (как «e» и «s» в «test»)
+const STRETCH = [[2, 3], [3, 4], [2, 3], [0, 1]];
+words.forEach((w, wi) => {
   const t = w.querySelector('em') || w;
-  t.innerHTML = [...t.textContent].map(c => `<span class="ch${c !== c.toUpperCase() && c !== 'б' ? ' x' : ''}" aria-hidden="true">${c}</span>`).join('');
+  t.innerHTML = [...t.textContent].map((c, i) => STRETCH[wi] && STRETCH[wi].includes(i)
+    ? `<span class="ch s" aria-hidden="true"><span class="gh">${c}</span><span class="g gl">${c}</span><span class="g gm">${c}</span><span class="g gr">${c}</span></span>`
+    : `<span class="ch" aria-hidden="true">${c}</span>`).join('');
 });
-const SQUASH = { '--wd': 151, '--xt': 603, '--lc': 416, '--sy': 0.52, '--wg': 760, letterSpacing: '-0.015em' };
+// растяжка: шрифт расширяет букву, а середина вытягивается (левая и правая половины разъезжаются)
+function stretchState(el, p) {
+  el._p = p;
+  el.style.setProperty('--wd', 100 + 51 * p); el.style.setProperty('--xt', 468 + 135 * p);
+  const w = el.querySelector('.gh').getBoundingClientRect().width, ex = w * 0.9 * p;
+  el.style.paddingRight = ex + 'px';
+  el.querySelector('.gr').style.transform = `translateX(${ex}px)`;
+  el.querySelector('.gm').style.transform = `scaleX(${(0.02 * w + ex) / (0.02 * w)})`;
+}
+function stretchTo(els, p, dur, ease) {
+  els.forEach(el => { const o = { p: el._p || 0 }; gsap.killTweensOf(el._o || {}); el._o = o; gsap.to(o, { p, duration: dur, ease, onUpdate: () => stretchState(el, o.p) }); });
+}
 const NORMAL = { '--wd': 100, '--xt': 468, '--lc': 514, '--sy': 1, '--wg': 650, letterSpacing: '-0.025em' };
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state = 'closed';            // closed | drag | opening | open
@@ -377,10 +398,11 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   gsap.from('.doorway', { opacity: 0, scale: 0.96, duration: 1.2, ease: 'power3.out' });
   gsap.to('.pull-hint i', { y: 5, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   words.forEach(w => {
-    const on = () => { if (state === 'closed') gsap.to(w, { '--wd': 151, letterSpacing: '0.01em', duration: 0.7, ease: 'expo.out', overwrite: 'auto' }); };
-    const off = () => { if (state === 'closed') gsap.to(w, { '--wd': 100, letterSpacing: '-0.025em', duration: 0.9, ease: 'expo.out', overwrite: 'auto' }); };
+    const st = [...w.querySelectorAll('.ch.s')];
+    const on = () => { if (state === 'closed') stretchTo(st, 1, 0.6, 'expo.out'); };
+    const off = () => stretchTo(st, 0, 0.8, 'expo.out');
     w.addEventListener('mouseenter', on); w.addEventListener('mouseleave', off);
-    w.addEventListener('touchstart', () => { on(); setTimeout(off, 700); }, { passive: true });
+    w.addEventListener('touchstart', () => { on(); setTimeout(off, 900); }, { passive: true });
   });
   // заголовки секций раскрываются по ширине при появлении
   gsap.utils.toArray('section:not(#hero) h2').forEach(h => {
@@ -466,7 +488,7 @@ function openDoor() {
     .to(door, { rotateY: 100, duration: 1.5, ease: 'power2.inOut' }, 0.3)
     .to(lever, { rotate: 0, duration: 0.5, ease: 'back.out(2)' }, 0.9)
     .to('.floorlight', { opacity: 1, duration: 0.8 }, 0.5)
-    .to(words, { ...SQUASH, duration: 1.1, ease: 'expo.inOut', stagger: 0.07 }, 0.25)
+    .to(words, { opacity: 0, y: -24, duration: 0.6, ease: 'power2.in', stagger: 0.06 }, 0.3)
     .to('.hero-copy', { opacity: 0, duration: 0.5 }, 1.5)
     .to(world, { scale: 7, duration: 1.2, ease: 'power3.in' }, 1.35)
     .to(flash, { opacity: 1, duration: 0.3, ease: 'power1.in' }, 2.25);
@@ -482,7 +504,7 @@ function resetHero() {
   state = 'closed';
   gsap.set(world, { scale: 1 }); gsap.set(door, { rotateY: 0 }); gsap.set(lever, { rotate: 0 });
   gsap.set('.floorlight', { opacity: 0 });
-  gsap.set(words, { ...NORMAL, opacity: 1 });
+  gsap.set(words, { ...NORMAL, opacity: 1, y: 0 }); document.querySelectorAll('.ch.s').forEach(el => stretchState(el, 0));
   gsap.fromTo('.hero-copy', { opacity: 0 }, { opacity: 1, duration: 0.6 });
   gsap.to('.pull-hint, .scrollcue', { opacity: 1, duration: 0.6 });
 }

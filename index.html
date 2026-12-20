@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Защёлка — фурнитура для дверей</title>
+<meta name="description" content="Дверные ручки, замки и петли. Подбор покрытия, доставка и монтаж.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121110; --bg2:#1a1816; --ink:#ece6dc; --mute:#a39a8c; --line:rgba(236,230,220,.12);
+  --brass:#c9a46a; --brass2:#e8cf9c;
+  --display:'Unbounded',system-ui,sans-serif; --body:'Onest',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{padding:0 var(--pad);max-width:1400px;margin:0 auto}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.6vw,64px);line-height:1.02;letter-spacing:-.02em}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.kicker::before{content:"";width:28px;height:1px;background:var(--brass)}
+.lead{color:var(--mute);font-size:clamp(16px,1.3vw,19px);line-height:1.55;max-width:46ch}
+section{position:relative}
+
+/* ---------- шапка ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
+.logo{font-family:var(--display);font-weight:700;letter-spacing:.06em;font-size:18px;text-decoration:none}
+.logo span{display:inline-block}
+nav{display:flex;gap:28px;font-size:14px}
+nav a{text-decoration:none;opacity:.8}
+nav a:hover{opacity:1}
+@media (max-width:760px){nav{display:none}}
+
+/* ---------- 1. дверь ---------- */
+#hero{height:300vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1600px;background:radial-gradient(120% 80% at 70% 50%,#221f1b 0%,var(--bg) 70%)}
+.world{position:absolute;inset:0;transform-origin:63% 52%;will-change:transform}
+.wall{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(0,0,0,.35),transparent 30%,transparent 70%,rgba(0,0,0,.35)),
+  repeating-linear-gradient(90deg,#1b1917 0 2px,#1d1b19 2px 5px);}
+.doorway{position:absolute;left:63%;top:52%;width:min(36vw,52vh);height:min(84vh,121vw);transform:translate(-50%,-50%);perspective:1300px;perspective-origin:30% 50%;}
+@media (max-width:760px){.doorway{left:50%;top:60%;width:60vw;height:64vh}}
+.frame{position:absolute;inset:-18px -18px 0 -18px;border:18px solid #0d0c0b;border-bottom:0;box-shadow:0 0 0 1px #2a2622, 0 40px 80px rgba(0,0,0,.6)}
+.beyond{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#fff6e6 0%,#f0d9b0 30%,#b88c55 70%,#4a3720 100%)}
+.beyond::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 22px,rgba(255,255,255,.08) 22px 23px);mix-blend-mode:overlay}
+.floorlight{position:absolute;left:50%;bottom:-2px;width:240%;height:40%;transform:translateX(-50%);background:radial-gradient(50% 100% at 50% 100%,rgba(255,226,170,.55),transparent 70%);pointer-events:none;opacity:0}
+.door{position:absolute;inset:0;transform-origin:0% 50%;transform-style:preserve-3d;will-change:transform}
+.leaf{position:absolute;inset:0;background:url(assets/walnut.webp) center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4), inset -30px 0 60px rgba(0,0,0,.35), inset 30px 0 40px rgba(255,255,255,.04)}
+.leaf::before{content:"";position:absolute;left:10%;right:10%;top:7%;bottom:7%;border:1px solid rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.08),transparent 40%,rgba(0,0,0,.25))}
+.edge{position:absolute;top:0;bottom:0;right:0;width:28px;transform-origin:100% 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#3b2a1c,#5a412b)}
+.handle{position:absolute;right:6%;top:50%;width:54%;aspect-ratio:557/510;transform:translateY(-38%);cursor:pointer;transform-style:preserve-3d}
+.handle img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;filter:drop-shadow(6px 10px 8px rgba(0,0,0,.55))}
+.handle .lever{transform-origin:13.77% 28.1%;will-change:transform}
+.handle:focus-visible{outline:2px solid var(--brass);outline-offset:6px}
+.press-hint{position:absolute;right:calc(7% - 4px);top:50%;transform:translate(110%,-60%);font-size:13px;color:var(--brass2);white-space:nowrap;letter-spacing:.04em;pointer-events:none}
+.press-hint::before{content:"← ";}
+@media (max-width:760px){.press-hint{display:none}}
+.hero-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);max-width:min(36vw,540px);z-index:3}
+.hero-copy h1{font-family:var(--display);font-weight:500;font-size:clamp(34px,5.2vw,84px);line-height:.98;letter-spacing:-.03em;margin-bottom:24px}
+.hero-copy h1 .w{display:inline-block;overflow:hidden;vertical-align:top}
+.hero-copy h1 .w > span{display:inline-block}
+.hero-copy h1 em{font-style:normal;color:var(--brass)}
+@media (max-width:760px){.hero-copy{top:auto;bottom:calc(72vh + 8vh);left:var(--pad);right:var(--pad);transform:none;max-width:none}.hero-copy h1{font-size:30px;margin-bottom:0}.hero-copy .lead{display:none}}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);z-index:3}
+.flash{position:absolute;inset:0;background:#f6e7cc;opacity:0;pointer-events:none;z-index:4}
+
+/* ---------- 2. каталог ---------- */
+#catalog{padding:140px 0 120px;background:linear-gradient(#f2e9da,#efe5d4);color:#1b1815}
+#catalog .kicker{color:#8a6a3a}#catalog .kicker::before{background:#8a6a3a}
+#catalog .lead{color:#5e554a}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:#fbf6ee;border:1px solid rgba(27,24,21,.08);border-radius:4px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(60,40,10,.35)}
+.card .pic{height:150px;display:grid;place-items:center}
+.card .pic svg{height:100%;width:auto;overflow:visible}
+.card .pic svg *{stroke:#1b1815;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-family:var(--display);font-weight:500;font-size:22px;margin-bottom:6px}
+.card p{color:#6a6156;font-size:14px;line-height:1.5}
+.card .from{position:absolute;top:22px;right:24px;font-size:13px;color:#8a6a3a}
+
+/* ---------- 3. покрытия ---------- */
+#finish{padding:140px 0;background:var(--bg2);overflow:hidden}
+.finish-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+@media (max-width:900px){.finish-grid{grid-template-columns:1fr}}
+.metal-stage{position:relative;aspect-ratio:557/510;max-width:640px;width:100%;margin:0 auto}
+.metal{position:absolute;inset:0;-webkit-mask:url(assets/handle_full.webp) center/contain no-repeat;mask:url(assets/handle_full.webp) center/contain no-repeat;
+  background:linear-gradient(115deg,var(--m1) 0%,var(--m2) 22%,var(--m3) 38%,var(--m2) 50%,var(--m1) 64%,var(--m3) 80%,var(--m2) 100%);background-size:300% 100%;background-position:0% 0;transition:--m1 .9s,--m2 .9s,--m3 .9s}
+.shade{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light;filter:grayscale(1) brightness(2.1) contrast(1.5);opacity:1}
+.sheen{position:absolute;inset:0;-webkit-mask:url(assets/handle_full.webp) center/contain no-repeat;mask:url(assets/handle_full.webp) center/contain no-repeat;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);background-size:250% 100%;background-position:150% 0;mix-blend-mode:screen;pointer-events:none}
+@property --m1{syntax:'<color>';inherits:true;initial-value:#2a2a2c}
+@property --m2{syntax:'<color>';inherits:true;initial-value:#4a4a4e}
+@property --m3{syntax:'<color>';inherits:true;initial-value:#8a8a90}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 18px}
+.sw{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:10px 16px 10px 10px;border-radius:999px;display:flex;gap:10px;align-items:center;cursor:pointer;transition:border-color .3s,background .3s}
+.sw i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b) 55%,var(--a))}
+.sw[aria-pressed="true"]{border-color:var(--brass);background:rgba(201,164,106,.08)}
+.sw:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.finish-name{font-family:var(--display);font-size:28px;margin-top:6px;min-height:1.2em}
+.finish-note{color:var(--mute);font-size:15px;margin-top:6px}
+
+/* ---------- 4. почему мы ---------- */
+#why{padding:140px 0;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid var(--line)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:34px 22px 10px 0;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat .hinge{width:34px;height:34px;margin-bottom:26px}
+.stat .hinge .flap{transform-origin:17px 17px;transform-box:view-box}
+.stat b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(40px,5vw,72px);letter-spacing:-.03em;line-height:1}
+.stat span{display:block;color:var(--mute);font-size:15px;margin-top:10px;max-width:22ch;line-height:1.45}
+
+/* ---------- 5. доставка ---------- */
+#delivery{padding:140px 0;background:var(--bg2)}
+.route{position:relative;margin-top:70px}
+.route svg.path{position:absolute;left:0;right:0;top:34px;width:100%;height:4px;overflow:visible}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.route svg.path{display:none}}
+.step .dot{width:70px;height:70px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--bg2);font-family:var(--display);color:var(--brass);margin-bottom:22px;position:relative;z-index:1}
+.step h3{font-family:var(--display);font-weight:500;font-size:20px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:15px;line-height:1.5}
+.van{position:absolute;top:18px;left:0;width:56px;z-index:2}
+
+/* ---------- 6. заявка ---------- */
+#order{padding:140px 0 100px;border-top:1px solid var(--line)}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media (max-width:900px){.order-grid{grid-template-columns:1fr}}
+form{display:grid;gap:14px}
+label{display:grid;gap:8px;font-size:13px;color:var(--mute);letter-spacing:.04em}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;outline:none;transition:border-color .3s}
+input:focus,textarea:focus,select:focus{border-color:var(--brass)}
+select option{background:var(--bg)}
+.send{margin-top:18px;appearance:none;border:0;background:var(--brass);color:#16120c;font:inherit;font-weight:600;font-size:17px;padding:16px 22px 16px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:14px;cursor:pointer;justify-self:start;transition:background .3s}
+.send:hover{background:var(--brass2)}
+.send:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lock{width:40px;height:40px;border-radius:50%;background:#16120c;display:grid;place-items:center;position:relative;overflow:hidden}
+.lock svg{width:34px;height:34px}
+.lock .key{transform-origin:15px 15px;transform-box:view-box}
+.ok{display:none;font-family:var(--display);font-size:22px;color:var(--brass2);margin-top:16px}
+footer{padding:40px var(--pad) 50px;color:var(--mute);font-size:12px;line-height:1.6;border-top:1px solid var(--line)}
+footer a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#hero" aria-label="Защёлка — наверх">ЗАЩЁЛКА</a>
+  <nav><a href="#catalog">Каталог</a><a href="#finish">Покрытия</a><a href="#delivery">Доставка</a><a href="#order">Заявка</a></nav>
+</header>
+
+<main>
+<!-- 1 -->
+<section id="hero" aria-label="Первый экран">
+  <div class="stage">
+    <div class="world">
+      <div class="wall"></div>
+      <div class="doorway">
+        <div class="beyond"><div class="floorlight"></div></div>
+        <div class="frame"></div>
+        <div class="door">
+          <div class="leaf"></div><div class="edge"></div>
+          <div class="handle" role="button" tabindex="0" aria-label="Нажать на ручку и открыть дверь">
+            <img src="assets/handle_plate.webp" alt="" width="557" height="510">
+            <img class="lever" src="assets/handle_lever.webp" alt="" width="557" height="510">
+          </div>
+        </div>
+        <div class="press-hint">нажмите</div>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="kicker">Фурнитура для дверей</div>
+      <h1><span class="w"><span>Ручка,</span></span> <span class="w"><span>которую</span></span> <span class="w"><span><em>хочется</em></span></span> <span class="w"><span>нажать</span></span></h1>
+      <p class="lead">Ручки, замки и петли для межкомнатных и входных дверей. Подберём покрытие под интерьер, привезём и установим.</p>
+    </div>
+    <div class="scrollcue">листайте</div>
+    <div class="flash"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="catalog">
+  <div class="wrap">
+    <div class="cat-head">
+      <div><div class="kicker">Каталог</div><h2>Всё, что нужно<br>двери</h2></div>
+      <p class="lead">Шесть групп товаров. В каждой — модели под разный стиль и бюджет, все в наличии на складе.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><span class="from">от 1 900 ₽</span><div class="pic"><svg viewBox="0 0 160 120"><rect x="20" y="10" width="34" height="100" rx="17"/><circle cx="37" cy="40" r="11"/><path d="M37 34 H140 a8 8 0 0 1 0 16 H48"/><path d="M33 82 v10 M41 82 v10 M33 86 h8"/></svg></div><div><h3>Ручки</h3><p>Нажимные, на розетке и на планке. Матовые, глянцевые, с текстурой.</p></div></article>
+      <article class="card"><span class="from">от 1 400 ₽</span><div class="pic"><svg viewBox="0 0 160 120"><rect x="30" y="14" width="100" height="92" rx="6"/><rect x="44" y="28" width="72" height="64" rx="3"/><path d="M116 52 h20 v16 h-20"/><circle cx="80" cy="52" r="6"/><path d="M80 58 v14"/></svg></div><div><h3>Замки</h3><p>Магнитные, механические и сантехнические. Тихий ход, без люфта.</p></div></article>
+      <article class="card"><span class="from">от 650 ₽</span><div class="pic"><svg viewBox="0 0 160 120"><rect x="38" y="14" width="34" height="92" rx="3"/><rect x="88" y="14" width="34" height="92" rx="3"/><path d="M72 20 h16 M72 60 h16 M72 100 h16"/><circle cx="55" cy="34" r="3"/><circle cx="55" cy="86" r="3"/><circle cx="105" cy="34" r="3"/><circle cx="105" cy="86" r="3"/></svg></div><div><h3>Петли</h3><p>Скрытые, врезные и накладные. Выдерживают до 80 кг на пару.</p></div></article>
+      <article class="card"><span class="from">от 1 100 ₽</span><div class="pic"><svg viewBox="0 0 160 120"><path d="M50 30 a22 22 0 0 1 44 0 v20 h-12 l6 50 h-32 l6 -50 h-12 z"/><circle cx="72" cy="32" r="6"/><path d="M72 38 v12"/></svg></div><div><h3>Цилиндры</h3><p>Личинки с защитой от вскрытия и комплектом ключей.</p></div></article>
+      <article class="card"><span class="from">от 450 ₽</span><div class="pic"><svg viewBox="0 0 160 120"><path d="M30 100 h100"/><path d="M60 100 v-18 a20 20 0 0 1 40 0 v18"/><circle cx="80" cy="74" r="6"/></svg></div><div><h3>Ограничители</h3><p>Напольные и настенные. Берегут стены и ручки от ударов.</p></div></article>
+      <article class="card"><span class="from">от 700 ₽</span><div class="pic"><svg viewBox="0 0 160 120"><circle cx="80" cy="60" r="34"/><circle cx="80" cy="60" r="20"/><path d="M80 48 v24 M72 60 h16"/></svg></div><div><h3>Накладки и фиксаторы</h3><p>Под цилиндр, WC-фиксаторы и декоративные розетки.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="finish">
+  <div class="wrap finish-grid">
+    <div class="metal-stage" aria-hidden="true">
+      <div class="metal" id="metal"></div>
+      <img class="shade" src="assets/handle_full.webp" alt="">
+      <div class="sheen" id="sheen"></div>
+    </div>
+    <div>
+      <div class="kicker">Покрытия</div>
+      <h2>Один дизайн —<br>пять характеров</h2>
+      <div class="swatches" role="group" aria-label="Выбор покрытия">
+        <button class="sw" type="button" data-f="0" aria-pressed="true" style="--a:#7f7f84;--b:#f2f2f4"><i></i>Хром</button>
+        <button class="sw" type="button" data-f="1" aria-pressed="false" style="--a:#141414;--b:#3a3a3c"><i></i>Матовый чёрный</button>
+        <button class="sw" type="button" data-f="2" aria-pressed="false" style="--a:#8a6a2e;--b:#f0d390"><i></i>Латунь</button>
+        <button class="sw" type="button" data-f="3" aria-pressed="false" style="--a:#4b3222;--b:#a7744c"><i></i>Бронза</button>
+        <button class="sw" type="button" data-f="4" aria-pressed="false" style="--a:#3d4044;--b:#8f949a"><i></i>Графит</button>
+      </div>
+      <div class="finish-name" id="fname">Хром</div>
+      <p class="finish-note" id="fnote">Зеркальный блеск, легко моется. Подходит к белым и серым дверям.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="why">
+  <div class="wrap">
+    <div class="kicker">Почему мы</div>
+    <h2>Работаем, как хорошая петля:<br>тихо и надолго</h2>
+    <div class="stats">
+      <div class="stat"><svg class="hinge" viewBox="0 0 34 34"><rect x="2" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/><g class="flap"><rect x="19" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/></g><path d="M17 4 v26" stroke="#c9a46a" stroke-width="2"/></svg><b data-to="5">0</b><span>лет гарантии на механизмы</span></div>
+      <div class="stat"><svg class="hinge" viewBox="0 0 34 34"><rect x="2" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/><g class="flap"><rect x="19" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/></g><path d="M17 4 v26" stroke="#c9a46a" stroke-width="2"/></svg><b data-to="1200" data-plus="+">0</b><span>моделей ручек, замков и петель</span></div>
+      <div class="stat"><svg class="hinge" viewBox="0 0 34 34"><rect x="2" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/><g class="flap"><rect x="19" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/></g><path d="M17 4 v26" stroke="#c9a46a" stroke-width="2"/></svg><b data-to="24" data-suf=" ч">0</b><span>доставка по городу со склада</span></div>
+      <div class="stat"><svg class="hinge" viewBox="0 0 34 34"><rect x="2" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/><g class="flap"><rect x="19" y="4" width="13" height="26" rx="2" fill="none" stroke="#c9a46a" stroke-width="1.5"/></g><path d="M17 4 v26" stroke="#c9a46a" stroke-width="2"/></svg><b data-to="15" data-suf=" мин">0</b><span>на установку одной ручки мастером</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="delivery">
+  <div class="wrap">
+    <div class="kicker">Доставка и монтаж</div>
+    <h2>От заявки до щелчка —<br>четыре шага</h2>
+    <div class="route">
+      <svg class="path" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><line x1="35" y1="2" x2="965" y2="2" stroke="rgba(236,230,220,.15)" stroke-width="2"/><line id="routeLine" x1="35" y1="2" x2="965" y2="2" stroke="#c9a46a" stroke-width="2" stroke-dasharray="930" stroke-dashoffset="930"/></svg>
+      <div class="steps">
+        <div class="step"><div class="dot">01</div><h3>Заявка</h3><p>Оставляете контакты или пишете в мессенджер.</p></div>
+        <div class="step"><div class="dot">02</div><h3>Подбор</h3><p>Менеджер подбирает модели и покрытие под вашу дверь.</p></div>
+        <div class="step"><div class="dot">03</div><h3>Доставка</h3><p>Привозим за 24 часа по городу, по стране — транспортной компанией.</p></div>
+        <div class="step"><div class="dot">04</div><h3>Монтаж</h3><p>Мастер ставит фурнитуру и проверяет ход каждой двери.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="order">
+  <div class="wrap order-grid">
+    <div>
+      <div class="kicker">Заявка</div>
+      <h2>Подберём фурнитуру<br>за 15 минут</h2>
+      <p class="lead" style="margin-top:20px">Оставьте телефон, менеджер перезвонит и пришлёт варианты с ценами.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Имя<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Что нужно<select name="what"><option>Ручки</option><option>Замки</option><option>Петли</option><option>Комплект на дверь</option><option>Не знаю, нужна консультация</option></select></label>
+      <button class="send" type="submit"><span class="lock"><svg viewBox="0 0 30 30" aria-hidden="true"><g class="key"><circle cx="8" cy="15" r="5.5" fill="none" stroke="#e8cf9c" stroke-width="2.4"/><path d="M13.5 15 h13 M22 15 v4.5 M25.5 15 v3.5" stroke="#e8cf9c" stroke-width="2.4" stroke-linecap="round"/></g></svg></span><span class="label">Отправить заявку</span></button>
+      <div class="ok" id="ok" role="status">Заявка принята. Перезвоним в течение 15 минут.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  Демо-прототип. Название, цены и тексты — заглушки, заменяются на данные магазина.<br>
+  Фото ручки: Ötzi99, <a href="https://commons.wikimedia.org/wiki/File:Stahlt%C3%BCr_mit_schwarzem_Dr%C3%BCcker,_Stuttgart-M%C3%BChlhausen_2026-12-08.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (вырезано и изменено). Текстура ореха: <a href="https://polyhaven.com/a/smoked_walnut_veneer" target="_blank" rel="noopener">Poly Haven</a>, CC0.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+const mm = gsap.matchMedia();
+const lever = document.querySelector('.lever');
+const handle = document.querySelector('.handle');
+
+// ---- звук щелчка (синтез, без файлов) ----
+let actx;
+function click(freq = 1800, dur = 0.05, vol = 0.25) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, n = actx.createBufferSource(), b = actx.createBuffer(1, actx.sampleRate * dur, actx.sampleRate);
+    const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+    const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 4;
+    const g = actx.createGain(); g.gain.value = vol;
+    n.buffer = b; n.connect(f).connect(g).connect(actx.destination); n.start(t);
+  } catch (e) {}
+}
+
+// ---- заголовок: слова «защёлкиваются» снизу ----
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.from('.hero-copy h1 .w > span', { yPercent: 110, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.09, delay: 0.2 });
+  gsap.from('.hero-copy .kicker, .hero-copy .lead', { opacity: 0, y: 14, duration: 0.8, stagger: 0.1, delay: 0.6 });
+  gsap.from('.doorway', { opacity: 0, scale: 0.96, duration: 1.2, ease: 'power3.out' });
+
+  // ручка поддаётся при наведении
+  handle.addEventListener('mouseenter', () => { if (!opened()) gsap.to(lever, { rotate: 8, duration: 0.35, ease: 'power2.out' }); });
+  handle.addEventListener('mouseleave', () => { if (!opened()) gsap.to(lever, { rotate: 0, duration: 0.6, ease: 'elastic.out(1,0.45)' }); });
+
+  // ---- главная сцена: нажатие → дверь открывается → проходим за порог ----
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: 0.8,
+      onUpdate: s => { if (s.progress > 0.08 && !clicked) { clicked = true; click(2200, 0.04, 0.3); setTimeout(() => click(900, 0.06, 0.2), 90); } if (s.progress < 0.03) clicked = false; } }
+  });
+  let clicked = false;
+  tl.to('.press-hint, .scrollcue', { opacity: 0, duration: 0.05 }, 0)
+    .to(lever, { rotate: 32, duration: 0.12, ease: 'power2.in' }, 0)
+    .to('.door', { rotateY: -104, duration: 0.42, ease: 'power2.inOut' }, 0.12)
+    .to(lever, { rotate: 0, duration: 0.1, ease: 'power1.out' }, 0.2)
+    .to('.floorlight', { opacity: 1, duration: 0.3 }, 0.18)
+    .to('.hero-copy', { opacity: 0, x: -60, duration: 0.25 }, 0.12)
+    .to('.world', { scale: 7, duration: 0.5, ease: 'power3.in' }, 0.48)
+    .to('.flash', { opacity: 1, duration: 0.12 }, 0.86);
+});
+mm.add('(prefers-reduced-motion: reduce)', () => {
+  gsap.set('.door', { rotateY: -30 });
+});
+function opened() { const st = ScrollTrigger.getAll()[0]; return st && st.progress > 0.02; }
+
+// клик по ручке — проматываем сцену до каталога
+function openDoor() {
+  click(2200, 0.04, 0.3);
+  const hero = document.getElementById('hero');
+  gsap.to(window, { scrollTo: hero.offsetTop + hero.offsetHeight - innerHeight, duration: 2.4, ease: 'power2.inOut' });
+}
+handle.addEventListener('click', openDoor);
+handle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoor(); } });
+
+// ---- каталог: карточки выезжают ----
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.from('.card', { y: 60, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08,
+    scrollTrigger: { trigger: '.grid', start: 'top 80%' } });
+  gsap.from('.card .pic svg', { scale: 0.85, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.08,
+    scrollTrigger: { trigger: '.grid', start: 'top 75%' } });
+});
+
+// ---- покрытия: перелив металла ----
+const FIN = [
+  { n: 'Хром', t: 'Зеркальный блеск, легко моется. Подходит к белым и серым дверям.', c: ['#5d5e63', '#c9cace', '#ffffff'] },
+  { n: 'Матовый чёрный', t: 'Без отпечатков пальцев. Контраст для светлого дерева и эмали.', c: ['#0e0e0f', '#232325', '#4a4a4e'] },
+  { n: 'Латунь', t: 'Тёплый золотистый тон. Классика для ореха и тёмного шпона.', c: ['#6e5020', '#c9a04f', '#fbe3a2'] },
+  { n: 'Бронза', t: 'Глубокий коричневый с медным отливом. Для лофта и тёмных интерьеров.', c: ['#3a2416', '#7d5434', '#c99566'] },
+  { n: 'Графит', t: 'Серый металл с мягким блеском. Нейтрально к любому цвету двери.', c: ['#2c2e31', '#5d6166', '#a9adb3'] },
+];
+const metal = document.getElementById('metal'), sheen = document.getElementById('sheen');
+function setFinish(i, animate = true) {
+  const f = FIN[i];
+  document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.f == i));
+  metal.style.setProperty('--m1', f.c[0]); metal.style.setProperty('--m2', f.c[1]); metal.style.setProperty('--m3', f.c[2]);
+  document.getElementById('fname').textContent = f.n; document.getElementById('fnote').textContent = f.t;
+  if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.fromTo(metal, { backgroundPosition: '0% 0' }, { backgroundPosition: '100% 0', duration: 1.4, ease: 'power2.inOut' });
+  gsap.fromTo(sheen, { backgroundPosition: '150% 0' }, { backgroundPosition: '-50% 0', duration: 1.1, ease: 'power2.inOut', delay: 0.15 });
+  click(3200, 0.03, 0.12);
+}
+document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => setFinish(+b.dataset.f)));
+setFinish(0, false);
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+  // медленный блик, пока секция на экране
+  gsap.to(sheen, { backgroundPosition: '-50% 0', duration: 3.2, ease: 'sine.inOut', repeat: -1, repeatDelay: 1.6,
+    scrollTrigger: { trigger: '#finish', start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' } });
+  gsap.from('.metal-stage', { rotate: -6, y: 60, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '#finish', start: 'top 70%' } });
+});
+
+// ---- почему мы: петли раскрываются и считают ----
+document.querySelectorAll('.stat').forEach((s, i) => {
+  const b = s.querySelector('b'), to = +b.dataset.to, suf = b.dataset.suf || '', plus = b.dataset.plus || '';
+  const o = { v: 0 };
+  ScrollTrigger.create({ trigger: s, start: 'top 85%', once: true, onEnter: () => {
+    gsap.fromTo(s.querySelector('.flap'), { scaleX: 1 }, { scaleX: -1, duration: 0.9, ease: 'power2.inOut', delay: i * 0.12, svgOrigin: '17 17' });
+    gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', delay: i * 0.12, onUpdate: () => b.textContent = Math.round(o.v).toLocaleString('ru-RU') + suf + (o.v >= to ? plus : '') });
+  } });
+});
+
+// ---- доставка: линия маршрута рисуется по прокрутке ----
+gsap.to('#routeLine', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.route', start: 'top 75%', end: 'bottom 55%', scrub: 0.6 } });
+gsap.from('.step', { y: 30, opacity: 0, stagger: 0.12, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.route', start: 'top 80%' } });
+
+// ---- заявка: ключ поворачивается в замке ----
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ok = document.getElementById('ok'), btn = f.querySelector('.send');
+  const nm = f.elements.namedItem('name'), ph = f.elements.namedItem('phone');
+  if (!nm.value.trim() || ph.value.replace(/\D/g, '').length < 10) {
+    gsap.fromTo(btn, { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1,0.3)' });
+    (nm.value.trim() ? ph : nm).focus();
+    return;
+  }
+  const key = btn.querySelector('.key');
+  gsap.timeline()
+    .to(key, { x: 3, duration: 0.18, ease: 'power2.out' })
+    .add(() => click(1500, 0.05, 0.3))
+    .to(key, { rotate: 90, duration: 0.35, ease: 'back.out(2)' })
+    .add(() => click(700, 0.07, 0.25))
+    .to(btn.querySelector('.label'), { opacity: 0, duration: 0.2 }, '+=0.1')
+    .add(() => { btn.querySelector('.label').textContent = 'Открыто'; })
+    .to(btn.querySelector('.label'), { opacity: 1, duration: 0.2 })
+    .add(() => { ok.style.display = 'block'; gsap.from(ok, { y: 10, opacity: 0, duration: 0.5 }); });
+  btn.disabled = true;
+});
+</script>
+</body>
+</html>
